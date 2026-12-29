@@ -177,19 +177,27 @@ footer h2{font-size:clamp(2.6rem,min(5.5vw,10vh),4.5rem)}
   .nav{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
   .logo{min-height:44px}
   .nav-actions{gap:10px}
-  nav.links{order:3;grid-column:1/-1;justify-content:center;flex-wrap:nowrap;gap:2px;width:100%}
+  /* nav sits over the photo: links and language get a solid cream pill so
+     they stay readable where they cross the bagels */
+  nav.links{order:3;grid-column:1/-1;justify-self:center;justify-content:center;flex-wrap:nowrap;gap:2px;width:auto;background:var(--cream-2);border:1px solid var(--line);border-radius:999px;padding:2px 6px;box-shadow:0 10px 24px rgba(32,43,29,.14)}
   nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 8px;font-size:.8rem;letter-spacing:.06em;white-space:nowrap}
+  .lang{background:var(--cream-2)}
   /* the Order pill stays in the top row, so the duplicate link drops out */
   nav.links a:nth-child(3){display:none}
   .order-now{min-height:44px;padding:10px 20px;font-size:.82rem;letter-spacing:.1em;white-space:nowrap}
   .lang button{min-height:44px;min-width:44px}
-  /* portrait: copy on the photo's cream, then the full photo below at its own
-     16:9 aspect — overlaying would put the text on the bagels */
-  .hero{display:block;min-height:0}
-  .hero-copy{width:auto;padding:140px 20px 30px}
-  .hero h1{font-size:clamp(3.4rem,15vw,5.2rem)}
-  .hero-media{position:relative;inset:auto;aspect-ratio:1672/941}
-  .hero-media img{position:absolute;inset:0;object-position:center}
+  /* portrait: full-screen photo, bagels right of frame, copy in a solid cream
+     panel over the lower photo. Cover crops only — never stretched, no fade,
+     no tint. min-height (not fixed) so short screens grow instead of clipping. */
+  .hero{display:flex;align-items:flex-end;min-height:100svh;padding-top:124px}
+  .hero-media{position:absolute;inset:0}
+  .hero-media img{object-position:76% center}
+  .hero-copy{flex:1;width:auto;margin:0 16px 16px;padding:26px 24px 24px;background:var(--cream-2);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 48px rgba(32,43,29,.22)}
+  .hero h1{font-size:clamp(3.2rem,14vw,4.4rem)}
+  .hero-sub{margin:16px 0 20px}
+  .hero-copy .btn{width:100%}
+  .hero-hours{margin-top:18px}
+  .hero-hours b{white-space:nowrap}
   .moment,.moment.flip,.orders-grid{grid-template-columns:minmax(0,1fr)}
   .moment.flip>img{order:0}
   .moment>img{height:min(44vh,380px);min-height:250px}
@@ -204,10 +212,11 @@ footer h2{font-size:clamp(2.6rem,min(5.5vw,10vh),4.5rem)}
   .lang button{padding:8px 10px}
   .order-now{padding:10px 16px;font-size:.78rem;letter-spacing:.08em}
   nav.links a{font-size:.75rem;padding:10px 6px;letter-spacing:.05em}
-  .hero-copy{padding:126px 20px 28px}
-  .hero .eyebrow{letter-spacing:.14em;font-size:.68rem;gap:12px;margin-bottom:16px}
-  .hero .eyebrow::after{width:32px;flex:none}
-  .hero-sub{margin:18px 0 26px}
+  .hero{padding-top:116px}
+  .hero-copy{margin:0 14px 14px;padding:24px 22px 22px}
+  .hero .eyebrow{letter-spacing:.1em;font-size:.62rem;gap:10px;margin-bottom:14px}
+  .hero .eyebrow::after{width:24px;flex:none}
+  .hero-sub{margin:14px 0 18px}
   .hero-hours{font-size:.76rem}
   .fields{grid-template-columns:1fr}
   .visit-grid{grid-template-columns:1fr;gap:28px}
@@ -235,6 +244,7 @@ footer h2{font-size:clamp(2.6rem,min(5.5vw,10vh),4.5rem)}
   .order-now{padding:10px 12px;font-size:.74rem;letter-spacing:.06em}
   .lang button{padding:8px 8px;font-size:.76rem}
   nav.links a{font-size:.71rem;padding:10px 5px}
+  .hero .eyebrow{font-size:.58rem;letter-spacing:.08em}
   .hero h1{font-size:clamp(3rem,15vw,3.6rem)}
   .builder{padding:20px 16px}
 }
