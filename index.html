@@ -190,6 +190,63 @@ input{width:100%;margin-top:7px;padding:13px 20px;border:2px solid var(--green-s
 .builder .btn{width:100%;margin-top:22px}
 .builder .hint{color:var(--muted);font-weight:600;font-size:.92rem;margin:14px 0 0;text-align:center}
 
+/* checkout — cart, pickup & details, review. Payment button is a disabled
+   placeholder until a processor is connected; email order stays live. */
+.builder{scroll-margin-top:118px}
+.builder select,.builder textarea{width:100%;margin-top:7px;padding:13px 20px;border:2px solid var(--green-soft);background:var(--cream);color:var(--green);font:inherit;font-weight:600;min-height:50px;border-radius:999px}
+.builder textarea{border-radius:22px;resize:vertical;line-height:1.45}
+.builder select:disabled{opacity:.55}
+.builder input[aria-invalid="true"],.builder select[aria-invalid="true"]{border-color:var(--pop-d);box-shadow:0 0 0 2px rgba(232,93,31,.35)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px;padding:0;list-style:none}
+.steps li{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.steps li i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--cream);color:var(--green);font-size:.8rem}
+.steps li[aria-current="step"]{border-color:var(--green);color:var(--green);background:var(--cream)}
+.steps li[aria-current="step"] i{background:var(--pop);color:var(--green)}
+.steps li.done{border-color:var(--green-soft);color:var(--green-soft)}
+.steps li.done i{background:var(--green);color:var(--cream-2)}
+.step-panel{margin-top:8px}
+.step-panel[hidden]{display:none}
+.step-panel h4{font-family:"Lilita One","Archivo",system-ui,sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:.02em;text-transform:uppercase;margin:16px 0 4px}
+.step-panel h4:focus{outline:none}
+.item.in-cart{background:var(--cream);border-radius:18px;padding-left:12px;padding-right:12px;margin:0 -12px}
+.item .confirmed{display:inline-block;margin-top:5px;padding:3px 9px;border-radius:999px;background:rgba(232,93,31,.16);color:var(--pop-d);font-size:.68rem;font-weight:800;letter-spacing:.02em;text-transform:uppercase}
+.item-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.line-total{font-weight:800;font-size:.92rem;color:var(--green);font-variant-numeric:tabular-nums;min-height:1.2em}
+.summary{background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:16px 20px;margin-top:20px}
+.summary p{display:flex;justify-content:space-between;gap:16px;margin:0;padding:5px 0;font-weight:600;color:var(--muted)}
+.summary output{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--green);font-weight:700}
+.summary .grand{border-top:2px solid var(--green);margin-top:8px;padding-top:12px;font-weight:800;color:var(--green);font-size:1.05rem}
+.summary .grand output{color:var(--pop-d);font-size:1.15rem}
+.summary .total-note{margin:8px 0 2px}
+.pickup-note{color:var(--muted);font-weight:600;font-size:.9rem;margin:8px 0 0}
+.pickup-note.closed{color:var(--pop-d)}
+.form-error{display:none;margin:16px 0 0;padding:12px 18px;border-radius:18px;background:rgba(232,93,31,.14);color:var(--pop-d);font-weight:700}
+.form-error.show{display:block}
+.btn-row{display:flex;gap:12px;margin-top:22px}
+.btn-row .btn{flex:1;margin-top:0;width:auto}
+.btn-row .btn.back{flex:0 1 auto}
+.review-list{margin:10px 0 0;padding:0;list-style:none}
+.review-list li{display:flex;justify-content:space-between;gap:18px;padding:9px 2px;border-top:1px solid var(--line);font-weight:600}
+.review-list li:first-child{border-top:0}
+.review-list .r-price{white-space:nowrap;font-weight:800;color:var(--pop-d);font-variant-numeric:tabular-nums;text-align:right}
+.review-list .r-confirmed{display:block;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--pop-d)}
+.review-meta{margin-top:16px;background:var(--cream);border:1px solid var(--line);border-radius:22px;padding:16px 20px}
+.review-meta p{margin:0;padding:4px 0;font-weight:600;color:var(--muted)}
+.review-meta b{color:var(--green)}
+.pay-btn{width:100%;margin-top:22px;background:var(--muted);border-color:var(--muted);border-style:dashed;color:var(--cream-2);cursor:not-allowed}
+.pay-btn:hover{background:var(--muted);border-color:var(--muted);color:var(--cream-2)}
+.pay-btn svg{flex:none}
+.pay-note{text-align:center;font-weight:800;color:var(--pop-d);margin:12px 0 0}
+.builder .email-btn{margin-top:14px}
+@media (max-width:560px){
+  .builder{scroll-margin-top:142px}
+  .btn-row{flex-direction:column-reverse}
+  .btn-row .btn{width:100%}
+  .steps li{font-size:.7rem;padding:6px 11px 6px 7px}
+  .builder select,.builder textarea{font-size:16px}
+  .item.in-cart{margin:0 -8px;padding-left:8px;padding-right:8px}
+}
+
 /* footer / visit — dark green */
 footer{background:var(--green);color:var(--cream-2);padding:clamp(56px,8vh,84px) clamp(20px,5vw,64px) 0;overflow:hidden}
 footer .eyebrow{color:var(--cream-dim)}
@@ -468,26 +525,79 @@ footer h2{font-size:var(--h2)}
       <div>
         <p class="eyebrow" data-en="Orders" data-fr="Commandes">Orders</p>
         <h2 data-en="Order ahead. Skip the wait." data-fr="Commandez à l’avance. Évitez l’attente.">Order ahead. Skip the wait.</h2>
-        <p class="lede" data-en="Build your order here and send it by email — or simply call. We’ll confirm the total and a pickup time." data-fr="Composez votre commande ici et envoyez-la par courriel — ou appelez-nous. Nous confirmerons le total et l’heure de ramassage.">Build your order here and send it by email — or simply call. We’ll confirm the total and a pickup time.</p>
+        <p class="lede" data-en="Build your cart, pick a pickup time and review your order — then send it by email, or simply call. Online payment is coming soon; we’ll confirm the final total." data-fr="Composez votre panier, choisissez l’heure de ramassage et vérifiez votre commande — puis envoyez-la par courriel, ou appelez-nous. Le paiement en ligne arrive bientôt; nous confirmerons le total final.">Build your cart, pick a pickup time and review your order — then send it by email, or simply call. Online payment is coming soon; we’ll confirm the final total.</p>
         <div class="cta">
           <a class="btn" href="tel:+15146925209"><span data-en="Call to order · " data-fr="Commander · ">Call to order · </span>514-692-5209</a>
           <a class="btn dark-ghost" href="mailto:office@benoitbagel.ca" data-en="Email us" data-fr="Écrivez-nous">Email us</a>
         </div>
         <p class="note" data-en="For large, Shabbos or holiday orders, please order as early as you can so we can bake for you." data-fr="Pour les grandes commandes, Chabbat ou les fêtes, commandez le plus tôt possible afin que nous puissions cuire pour vous.">For large, Shabbos or holiday orders, please order as early as you can so we can bake for you.</p>
       </div>
-      <div class="builder">
-        <h3 data-en="Build your order" data-fr="Composez votre commande">Build your order</h3>
-        <p class="sub" data-en="Choose quantities, add your name and pickup day, then send — it opens a ready-to-send email to office@benoitbagel.ca." data-fr="Choisissez les quantités, ajoutez votre nom et le jour de ramassage, puis envoyez — un courriel prêt à partir s’ouvrira vers office@benoitbagel.ca.">Choose quantities, add your name and pickup day, then send — it opens a ready-to-send email to office@benoitbagel.ca.</p>
-        <div id="items"></div>
-        <p class="total"><span data-en="Estimated subtotal" data-fr="Sous-total estimé">Estimated subtotal</span><output id="order-total">$0.00</output></p>
-        <p class="total-note" data-en="Covers bagels and Salad of the Day at the prices shown. Babka, cream cheese, sandwiches and other items are priced by selection — we’ll confirm the final total." data-fr="Comprend les bagels et la salade du jour aux prix indiqués. Babka, fromage à la crème, sandwichs et autres articles sont tarifés selon le choix — nous confirmerons le total final.">Covers bagels and Salad of the Day at the prices shown. Babka, cream cheese, sandwiches and other items are priced by selection — we’ll confirm the final total.</p>
-        <div class="fields">
-          <label><span data-en="Your name" data-fr="Votre nom">Your name</span><input id="ord-name" type="text" autocomplete="name" placeholder="—"></label>
-          <label><span data-en="Pickup day" data-fr="Jour de ramassage">Pickup day</span><input id="ord-day" type="text" placeholder="—"></label>
+      <div class="builder" id="checkout">
+        <h3 data-en="Your order" data-fr="Votre commande">Your order</h3>
+        <p class="sub" data-en="Build your cart, choose a pickup time and review — then send it by email. Online payment is coming soon." data-fr="Composez votre panier, choisissez l’heure de ramassage et vérifiez — puis envoyez par courriel. Le paiement en ligne arrive bientôt.">Build your cart, choose a pickup time and review — then send it by email. Online payment is coming soon.</p>
+        <ol class="steps" id="co-steps">
+          <li data-step="1" aria-current="step"><i>1</i><span data-en="Cart" data-fr="Panier">Cart</span></li>
+          <li data-step="2"><i>2</i><span data-en="Pickup &amp; details" data-fr="Ramassage et coordonnées">Pickup &amp; details</span></li>
+          <li data-step="3"><i>3</i><span data-en="Review" data-fr="Vérification">Review</span></li>
+        </ol>
+
+        <div class="step-panel" id="panel-1">
+          <h4 tabindex="-1" data-en="Cart" data-fr="Panier">Cart</h4>
+          <div id="items"></div>
+          <div class="summary" aria-live="polite">
+            <p><span data-en="Subtotal (fixed-price items)" data-fr="Sous-total (articles à prix fixe)">Subtotal (fixed-price items)</span><output id="sum-subtotal">$0.00</output></p>
+            <p><span data-en="GST (5%) — estimate" data-fr="TPS (5 %) — estimation">GST (5%) — estimate</span><output id="sum-gst">$0.00</output></p>
+            <p><span data-en="QST (9.975%) — estimate" data-fr="TVQ (9,975 %) — estimation">QST (9.975%) — estimate</span><output id="sum-qst">$0.00</output></p>
+            <p class="grand"><span data-en="Estimated total" data-fr="Total estimé">Estimated total</span><output id="sum-total">$0.00</output></p>
+            <p class="total-note" id="sum-note"></p>
+          </div>
+          <p class="form-error" id="err-1" role="alert"></p>
+          <button class="btn" id="to-step-2" type="button"><span data-en="Continue to pickup" data-fr="Continuer vers le ramassage">Continue to pickup</span><span aria-hidden="true">→</span></button>
         </div>
-        <label style="margin-top:14px"><span data-en="Notes (varieties, allergies…)" data-fr="Notes (variétés, allergies…)">Notes (varieties, allergies…)</span><input id="ord-notes" type="text" placeholder="—"></label>
-        <button class="btn" id="send-order" type="button" data-en="Send order by email" data-fr="Envoyer la commande par courriel">Send order by email</button>
-        <p class="hint" id="order-hint" data-en="No payment online yet — pay in store at pickup." data-fr="Aucun paiement en ligne pour l’instant — payez en magasin au ramassage.">No payment online yet — pay in store at pickup.</p>
+
+        <div class="step-panel" id="panel-2" hidden>
+          <h4 tabindex="-1" data-en="Pickup &amp; details" data-fr="Ramassage et coordonnées">Pickup &amp; details</h4>
+          <div class="fields">
+            <label><span data-en="Pickup date" data-fr="Date de ramassage">Pickup date</span><input id="ord-date" type="date"></label>
+            <label><span data-en="Pickup time" data-fr="Heure de ramassage">Pickup time</span><select id="ord-time"></select></label>
+          </div>
+          <p class="pickup-note" id="pickup-note"></p>
+          <div class="fields">
+            <label><span data-en="Your name *" data-fr="Votre nom *">Your name *</span><input id="ord-name" type="text" autocomplete="name" placeholder="—"></label>
+            <label><span data-en="Phone *" data-fr="Téléphone *">Phone *</span><input id="ord-phone" type="tel" autocomplete="tel" placeholder="514-555-0123"></label>
+          </div>
+          <label style="margin-top:14px"><span data-en="Email *" data-fr="Courriel *">Email *</span><input id="ord-email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+          <label style="margin-top:14px"><span data-en="Order notes (varieties, allergies…)" data-fr="Notes de commande (variétés, allergies…)">Order notes (varieties, allergies…)</span><textarea id="ord-notes" rows="3" placeholder="—"></textarea></label>
+          <p class="form-error" id="err-2" role="alert"></p>
+          <div class="btn-row">
+            <button class="btn ghost back" id="back-to-1" type="button" data-en="← Cart" data-fr="← Panier">← Cart</button>
+            <button class="btn" id="to-step-3" type="button"><span data-en="Review order" data-fr="Vérifier la commande">Review order</span><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="step-panel" id="panel-3" hidden>
+          <h4 tabindex="-1" data-en="Review your order" data-fr="Vérifiez votre commande">Review your order</h4>
+          <ul class="review-list" id="review-items"></ul>
+          <div class="summary">
+            <p><span data-en="Subtotal (fixed-price items)" data-fr="Sous-total (articles à prix fixe)">Subtotal (fixed-price items)</span><output id="rev-subtotal">$0.00</output></p>
+            <p><span data-en="GST (5%) — estimate" data-fr="TPS (5 %) — estimation">GST (5%) — estimate</span><output id="rev-gst">$0.00</output></p>
+            <p><span data-en="QST (9.975%) — estimate" data-fr="TVQ (9,975 %) — estimation">QST (9.975%) — estimate</span><output id="rev-qst">$0.00</output></p>
+            <p class="grand"><span data-en="Estimated total" data-fr="Total estimé">Estimated total</span><output id="rev-total">$0.00</output></p>
+            <p class="total-note" id="rev-note"></p>
+          </div>
+          <div class="review-meta" id="review-meta"></div>
+          <button class="btn pay-btn" id="pay-online" type="button" disabled aria-disabled="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span data-en="Pay online" data-fr="Payer en ligne">Pay online</span>
+          </button>
+          <p class="pay-note" data-en="Online payment coming soon — order by email for now" data-fr="Paiement en ligne bientôt disponible — commandez par courriel pour l’instant">Online payment coming soon — order by email for now</p>
+          <button class="btn email-btn" id="send-order" type="button" data-en="Send order by email" data-fr="Envoyer la commande par courriel">Send order by email</button>
+          <p class="hint" id="order-hint" data-en="Opens a ready-to-send email to office@benoitbagel.ca. We’ll confirm availability, the final total and your pickup time — pay in store at pickup." data-fr="Ouvre un courriel prêt à partir vers office@benoitbagel.ca. Nous confirmerons la disponibilité, le total final et l’heure de ramassage — payez en magasin au ramassage.">Opens a ready-to-send email to office@benoitbagel.ca. We’ll confirm availability, the final total and your pickup time — pay in store at pickup.</p>
+          <div class="btn-row">
+            <button class="btn ghost back" id="back-to-2" type="button" data-en="← Edit details" data-fr="← Modifier les coordonnées">← Edit details</button>
+            <button class="btn ghost back" id="back-to-cart" type="button" data-en="← Edit cart" data-fr="← Modifier le panier">← Edit cart</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -608,68 +718,306 @@ document.querySelector(".showcase").addEventListener("focusout",restartShow);
   },{passive:true});
 })();
 
-/* order builder */
+/* checkout — cart, pickup & details, review.
+   PAYMENT HOOK: no processor is connected yet. When Elliot confirms which
+   one the store uses, enable #pay-online and send the cart + totals from
+   totals() to that processor's checkout; until then the button stays
+   disabled and orders go by email to office@benoitbagel.ca. */
 var ITEMS=[
- {en:"Bagels — dozen",fr:"Bagels — douzaine",priceEn:"$15.00",priceFr:"15,00 $",fixed:15},
- {en:"Bagels — half-dozen",fr:"Bagels — demi-douzaine",priceEn:"$9.00",priceFr:"9,00 $",fixed:9},
- {en:"Bagel — single",fr:"Bagel — à l’unité",priceEn:"$1.75",priceFr:"1,75 $",fixed:1.75},
+ {en:"Bagels — dozen",fr:"Bagels — douzaine",fixed:15},
+ {en:"Bagels — half-dozen",fr:"Bagels — demi-douzaine",fixed:9},
+ {en:"Bagel — single",fr:"Bagel — à l’unité",fixed:1.75},
  {en:"Cream cheese (Plain, Chive, Lox, Tuna…)",fr:"Fromage à la crème (nature, ciboulette, lox, thon…)",priceEn:"$4.75 – $9.50",priceFr:"4,75 $ – 9,50 $"},
  {en:"Babka",fr:"Babka",priceEn:"$14 – $25",priceFr:"14 $ – 25 $"},
  {en:"Bagel sandwiches",fr:"Sandwichs bagel",priceEn:"from $4.95",priceFr:"dès 4,95 $"},
- {en:"Salad of the Day",fr:"Salade du jour",priceEn:"$14.59",priceFr:"14,59 $",fixed:14.59},
+ {en:"Salad of the Day",fr:"Salade du jour",fixed:14.59},
  {en:"Challah",fr:"Challah"},
  {en:"Fresh bread / rolls",fr:"Pain frais / petits pains"},
  {en:"Pastries (assorted)",fr:"Pâtisseries (assorties)"},
  {en:"Light dairy meal",fr:"Repas léger lacté"}
 ];
+var STR={
+ en:{confirmed:"Price confirmed by shop",remove:"Remove ",add:"Add ",
+     chooseTime:"Choose a time",closed:"Closed",
+     closedSat:"Closed Saturdays — please choose another day.",
+     noTimes:"No pickup times left that day — please choose another day.",
+     chooseDate:"Please choose a pickup date.",
+     openThatDay:function(a,b){return "Open "+a+" – "+b+" that day."},
+     sameDay:" Same-day times start 30 minutes from now.",
+     errCart:"Your cart is empty — add at least one item with the + button.",
+     errPickup:"Please choose a pickup date and time within opening hours (closed Saturdays).",
+     errName:"Please add your name.",errPhone:"Please add a phone number we can reach you at.",
+     errEmail:"Please add a valid email address.",
+     noteEmpty:"Add items to see your estimated total. Items marked “price confirmed by shop” are priced by selection.",
+     noteFixed:"GST and QST are estimates on the fixed-price items; the shop confirms the final total.",
+     noteConfirmed:function(n){return "Plus "+n+(n===1?" item":" items")+" priced by selection — not included above; final price confirmed by the shop."},
+     pickup:"Pickup",name:"Name",phone:"Phone",email:"Email",notes:"Notes",
+     notesPh:"Sesame dozen, no poppy…",emailPh:"you@example.com"},
+ fr:{confirmed:"Prix confirmé par la boutique",remove:"Retirer ",add:"Ajouter ",
+     chooseTime:"Choisissez une heure",closed:"Fermé",
+     closedSat:"Fermé le samedi — choisissez un autre jour.",
+     noTimes:"Plus d’heures de ramassage ce jour-là — choisissez un autre jour.",
+     chooseDate:"Choisissez une date de ramassage.",
+     openThatDay:function(a,b){return "Ouvert de "+a+" à "+b+" ce jour-là."},
+     sameDay:" Les heures du jour même commencent dans 30 minutes.",
+     errCart:"Votre panier est vide — ajoutez au moins un article avec le bouton +.",
+     errPickup:"Choisissez une date et une heure de ramassage pendant les heures d’ouverture (fermé le samedi).",
+     errName:"Ajoutez votre nom.",errPhone:"Ajoutez un numéro de téléphone où vous joindre.",
+     errEmail:"Ajoutez une adresse courriel valide.",
+     noteEmpty:"Ajoutez des articles pour voir votre total estimé. Les articles « prix confirmé par la boutique » sont tarifés selon le choix.",
+     noteFixed:"TPS et TVQ sont des estimations sur les articles à prix fixe; la boutique confirme le total final.",
+     noteConfirmed:function(n){return "Plus "+n+(n===1?" article":" articles")+" tarifé"+(n===1?"":"s")+" selon le choix — non inclus ci-dessus; prix final confirmé par la boutique."},
+     pickup:"Ramassage",name:"Nom",phone:"Téléphone",email:"Courriel",notes:"Notes",
+     notesPh:"Douzaine au sésame, sans pavot…",emailPh:"vous@exemple.com"}
+};
 var qty=ITEMS.map(function(){return 0});
+var coStep=1;
 var box=document.getElementById("items");
-function updateTotal(){
-  var total=0;
-  ITEMS.forEach(function(it,i){if(it.fixed)total+=it.fixed*qty[i]});
-  var el=document.getElementById("order-total");
-  if(el)el.textContent=lang==="fr"?total.toFixed(2).replace(".",",")+" $":"$"+total.toFixed(2);
+function money(v,l){
+  return new Intl.NumberFormat((l||lang)==="fr"?"fr-CA":"en-CA",{style:"currency",currency:"CAD"}).format(v);
+}
+function fmtTime(mins,l){
+  var h=Math.floor(mins/60),m=mins%60;
+  if((l||lang)==="fr")return h+" h"+(m?" "+(m<10?"0":"")+m:"");
+  var ap=h>=12?"PM":"AM",h12=h%12===0?12:h%12;
+  return h12+":"+(m<10?"0":"")+m+" "+ap;
+}
+function parseDate(v){
+  if(!v)return null;
+  var p=v.split("-");if(p.length!==3)return null;
+  var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return isNaN(d)?null:d;
+}
+function isoDate(d){
+  return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
+}
+function fmtDate(d,l){
+  return new Intl.DateTimeFormat((l||lang)==="fr"?"fr-CA":"en-CA",{weekday:"long",month:"long",day:"numeric"}).format(d);
+}
+/* opening hours: Sun–Thu 7:00–17:00, Fri 7:00–13:30, Sat closed */
+function hoursFor(d){
+  var day=d.getDay();
+  if(day===6)return null;
+  return {open:7*60,close:day===5?13*60+30:17*60};
+}
+function slotsFor(d){
+  var h=hoursFor(d);if(!h)return{closed:true,slots:[]};
+  var now=new Date(),isToday=isoDate(d)===isoDate(now);
+  var earliest=isToday?now.getHours()*60+now.getMinutes()+30:0;
+  var slots=[];
+  for(var t=h.open;t<=h.close;t+=30){if(t>=earliest)slots.push(t)}
+  return{closed:false,slots:slots,hours:h,isToday:isToday};
+}
+function totals(){
+  var subtotal=0,count=0,confirmed=0;
+  ITEMS.forEach(function(it,i){
+    count+=qty[i];
+    if(it.fixed)subtotal+=it.fixed*qty[i];
+    else confirmed+=qty[i];
+  });
+  subtotal=Math.round(subtotal*100)/100;
+  var gst=Math.round(subtotal*0.05*100)/100;
+  var qst=Math.round(subtotal*0.09975*100)/100;
+  return{subtotal:subtotal,gst:gst,qst:qst,total:subtotal+gst+qst,count:count,confirmed:confirmed};
+}
+function summaryNote(t){
+  var s=STR[lang];
+  if(t.count===0)return s.noteEmpty;
+  var note=t.subtotal>0?s.noteFixed:"";
+  if(t.confirmed>0)note+=(note?" ":"")+s.noteConfirmed(t.confirmed);
+  return note;
+}
+function updateSummary(){
+  var t=totals();
+  [["sum-subtotal",t.subtotal],["sum-gst",t.gst],["sum-qst",t.qst],["sum-total",t.total],
+   ["rev-subtotal",t.subtotal],["rev-gst",t.gst],["rev-qst",t.qst],["rev-total",t.total]
+  ].forEach(function(pair){var el=document.getElementById(pair[0]);if(el)el.textContent=money(pair[1])});
+  document.getElementById("sum-note").textContent=summaryNote(t);
+  document.getElementById("rev-note").textContent=summaryNote(t);
 }
 function renderItems(){
   box.innerHTML="";
   ITEMS.forEach(function(it,i){
-    var row=document.createElement("div");row.className="item";
+    var row=document.createElement("div");row.className="item"+(qty[i]>0?" in-cart":"");
     var name=document.createElement("span");name.className="name";name.textContent=it[lang];
-    var priceLabel=lang==="fr"?it.priceFr:it.priceEn;
-    if(priceLabel){var pr=document.createElement("span");pr.className="price";pr.textContent=priceLabel;name.appendChild(pr)}
+    var pr=document.createElement("span");pr.className="price";
+    pr.textContent=it.fixed?money(it.fixed):(lang==="fr"?it.priceFr:it.priceEn)||"";
+    if(pr.textContent)name.appendChild(pr);
+    if(!it.fixed){
+      var badge=document.createElement("span");badge.className="confirmed";
+      badge.textContent=STR[lang].confirmed;name.appendChild(document.createElement("br"));name.appendChild(badge);
+    }
+    var side=document.createElement("div");side.className="item-side";
     var st=document.createElement("div");st.className="stepper";
     var minus=document.createElement("button");minus.type="button";minus.textContent="−";
-    minus.setAttribute("aria-label",(lang==="fr"?"Retirer ":"Remove ")+it[lang]);
+    minus.setAttribute("aria-label",STR[lang].remove+it[lang]);
     var out=document.createElement("output");out.textContent=qty[i];out.setAttribute("aria-live","polite");
     var plus=document.createElement("button");plus.type="button";plus.textContent="+";
-    plus.setAttribute("aria-label",(lang==="fr"?"Ajouter ":"Add ")+it[lang]);
-    minus.onclick=function(){if(qty[i]>0)qty[i]--;out.textContent=qty[i];updateTotal()};
-    plus.onclick=function(){if(qty[i]<99)qty[i]++;out.textContent=qty[i];updateTotal()};
+    plus.setAttribute("aria-label",STR[lang].add+it[lang]);
+    var line=document.createElement("span");line.className="line-total";
+    function paint(){
+      out.textContent=qty[i];
+      line.textContent=it.fixed&&qty[i]>0?money(it.fixed*qty[i]):"";
+      row.classList.toggle("in-cart",qty[i]>0);
+    }
+    minus.onclick=function(){if(qty[i]>0)qty[i]--;paint();updateSummary();hideError(1)};
+    plus.onclick=function(){if(qty[i]<99)qty[i]++;paint();updateSummary();hideError(1)};
     st.appendChild(minus);st.appendChild(out);st.appendChild(plus);
-    row.appendChild(name);row.appendChild(st);box.appendChild(row);
+    side.appendChild(st);side.appendChild(line);
+    row.appendChild(name);row.appendChild(side);box.appendChild(row);
+    paint();
   });
-  updateTotal();
+  updateSummary();
 }
-document.getElementById("send-order").onclick=function(){
-  var lines=[],hint=document.getElementById("order-hint");
-  var estTotal=0;
-  ITEMS.forEach(function(it,i){if(qty[i]>0){lines.push(qty[i]+" × "+it.en+(it.priceEn?" ("+it.priceEn+")":""));if(it.fixed)estTotal+=it.fixed*qty[i]}});
-  if(!lines.length){
-    hint.textContent=lang==="fr"?"Ajoutez d’abord au moins un article avec le bouton + .":"Add at least one item first with the + button.";
-    return;
+var dateInput=document.getElementById("ord-date"),timeSelect=document.getElementById("ord-time");
+function renderTimes(){
+  var prev=timeSelect.value;
+  var d=parseDate(dateInput.value),note=document.getElementById("pickup-note");
+  timeSelect.innerHTML="";note.className="pickup-note";
+  function addOption(value,label){
+    var o=document.createElement("option");o.value=value;o.textContent=label;timeSelect.appendChild(o);
   }
-  var name=document.getElementById("ord-name").value.trim();
-  var day=document.getElementById("ord-day").value.trim();
-  var notes=document.getElementById("ord-notes").value.trim();
-  var body="Hello Benoit Bagel,\n\nI would like to order:\n"+lines.join("\n")+"\n";
-  if(estTotal>0)body+="\nEstimated subtotal (bagels / Salad of the Day at listed prices): $"+estTotal.toFixed(2);
-  if(day)body+="\nPickup day: "+day;
-  if(name)body+="\nName: "+name;
-  if(notes)body+="\nNotes: "+notes;
-  body+="\n\nPlease confirm availability, total and pickup time. Thank you!";
-  window.location.href="mailto:office@benoitbagel.ca?subject="+encodeURIComponent("Order — Benoit Bagel"+(name?" ("+name+")":""))+"&body="+encodeURIComponent(body);
+  if(!d){addOption("",STR[lang].chooseTime);timeSelect.disabled=true;note.textContent=STR[lang].chooseDate;return}
+  var r=slotsFor(d);
+  if(r.closed){
+    addOption("",STR[lang].closed);timeSelect.disabled=true;
+    note.textContent=STR[lang].closedSat;note.classList.add("closed");return;
+  }
+  if(!r.slots.length){
+    addOption("",STR[lang].chooseTime);timeSelect.disabled=true;
+    note.textContent=STR[lang].noTimes;note.classList.add("closed");return;
+  }
+  timeSelect.disabled=false;
+  addOption("",STR[lang].chooseTime);
+  r.slots.forEach(function(t){addOption(String(t),fmtTime(t))});
+  if(prev&&r.slots.indexOf(+prev)>-1)timeSelect.value=prev;
+  note.textContent=STR[lang].openThatDay(fmtTime(r.hours.open),fmtTime(r.hours.close))+(r.isToday?STR[lang].sameDay:"");
+}
+(function initPickup(){
+  var today=new Date(),max=new Date(today);max.setDate(max.getDate()+60);
+  dateInput.min=isoDate(today);dateInput.max=isoDate(max);
+  for(var i=0;i<14;i++){
+    var d=new Date(today);d.setDate(d.getDate()+i);
+    if(slotsFor(d).slots.length){dateInput.value=isoDate(d);break}
+  }
+  dateInput.addEventListener("change",function(){timeSelect.value="";renderTimes();hideError(2)});
+  timeSelect.addEventListener("change",function(){hideError(2)});
+})();
+function showError(step,msg){
+  var el=document.getElementById("err-"+step);
+  if(el){el.textContent=msg;el.classList.add("show")}
+}
+function hideError(step){
+  var el=document.getElementById("err-"+step);
+  if(el){el.textContent="";el.classList.remove("show")}
+}
+function goStep(n){
+  coStep=n;
+  [1,2,3].forEach(function(i){
+    document.getElementById("panel-"+i).hidden=i!==n;
+  });
+  document.querySelectorAll("#co-steps li").forEach(function(li){
+    var s=+li.getAttribute("data-step");
+    if(s===n)li.setAttribute("aria-current","step");else li.removeAttribute("aria-current");
+    li.classList.toggle("done",s<n);
+  });
+  if(n===3)renderReview();
+  var h=document.querySelector("#panel-"+n+" h4");
+  if(h)h.focus({preventScroll:true});
+  document.getElementById("checkout").scrollIntoView({behavior:"instant",block:"start"});
+}
+function validPickup(){
+  var d=parseDate(dateInput.value);
+  if(!d||!timeSelect.value)return false;
+  return slotsFor(d).slots.indexOf(+timeSelect.value)>-1;
+}
+function field(id){return document.getElementById(id)}
+function validateDetails(){
+  var name=field("ord-name"),phone=field("ord-phone"),email=field("ord-email");
+  [name,phone,email].forEach(function(el){el.removeAttribute("aria-invalid")});
+  if(!validPickup()){showError(2,STR[lang].errPickup);return false}
+  if(!name.value.trim()){name.setAttribute("aria-invalid","true");showError(2,STR[lang].errName);name.focus();return false}
+  if(phone.value.replace(/\D/g,"").length<7){phone.setAttribute("aria-invalid","true");showError(2,STR[lang].errPhone);phone.focus();return false}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){email.setAttribute("aria-invalid","true");showError(2,STR[lang].errEmail);email.focus();return false}
+  hideError(2);return true;
+}
+function renderReview(){
+  var list=document.getElementById("review-items");list.innerHTML="";
+  ITEMS.forEach(function(it,i){
+    if(qty[i]===0)return;
+    var li=document.createElement("li");
+    var left=document.createElement("span");left.textContent=qty[i]+" × "+it[lang];
+    var right=document.createElement("span");right.className="r-price";
+    if(it.fixed){right.textContent=money(it.fixed*qty[i])}
+    else{
+      right.textContent=(lang==="fr"?it.priceFr:it.priceEn)||"";
+      var c=document.createElement("span");c.className="r-confirmed";c.textContent=STR[lang].confirmed;
+      right.appendChild(c);
+    }
+    li.appendChild(left);li.appendChild(right);list.appendChild(li);
+  });
+  updateSummary();
+  var meta=document.getElementById("review-meta");meta.innerHTML="";
+  var d=parseDate(dateInput.value);
+  var rows=[
+    [STR[lang].pickup,d&&timeSelect.value?fmtDate(d)+" · "+fmtTime(+timeSelect.value):"—"],
+    [STR[lang].name,field("ord-name").value.trim()],
+    [STR[lang].phone,field("ord-phone").value.trim()],
+    [STR[lang].email,field("ord-email").value.trim()]
+  ];
+  var notes=field("ord-notes").value.trim();
+  if(notes)rows.push([STR[lang].notes,notes]);
+  rows.forEach(function(r){
+    var p=document.createElement("p");
+    var b=document.createElement("b");b.textContent=r[0]+": ";
+    p.appendChild(b);p.appendChild(document.createTextNode(r[1]));
+    meta.appendChild(p);
+  });
+}
+document.getElementById("to-step-2").onclick=function(){
+  if(totals().count===0){showError(1,STR[lang].errCart);return}
+  hideError(1);goStep(2);
 };
-
+document.getElementById("back-to-1").onclick=function(){goStep(1)};
+document.getElementById("back-to-2").onclick=function(){goStep(2)};
+document.getElementById("back-to-cart").onclick=function(){goStep(1)};
+document.getElementById("to-step-3").onclick=function(){if(validateDetails())goStep(3)};
+["ord-name","ord-phone","ord-email"].forEach(function(id){
+  field(id).addEventListener("input",function(){this.removeAttribute("aria-invalid");hideError(2)});
+});
+document.getElementById("send-order").onclick=function(){
+  if(totals().count===0){goStep(1);showError(1,STR[lang].errCart);return}
+  if(!validateDetails()){goStep(2);validateDetails();return}
+  var t=totals(),d=parseDate(dateInput.value);
+  var name=field("ord-name").value.trim(),phone=field("ord-phone").value.trim(),
+      email=field("ord-email").value.trim(),notes=field("ord-notes").value.trim();
+  var lines=[];
+  ITEMS.forEach(function(it,i){
+    if(qty[i]>0)lines.push(qty[i]+" × "+it.en+" — "+(it.fixed?money(it.fixed*qty[i],"en"):((it.priceEn?it.priceEn+" · ":"")+"price confirmed by shop")));
+  });
+  var body="Hello Benoit Bagel,\n\nI would like to order for pickup:\n"+lines.join("\n")+"\n";
+  if(t.subtotal>0){
+    body+="\nSubtotal (fixed-price items): "+money(t.subtotal,"en")+
+          "\nGST (5%) estimate: "+money(t.gst,"en")+
+          "\nQST (9.975%) estimate: "+money(t.qst,"en")+
+          "\nEstimated total: "+money(t.total,"en")+"\n";
+  }
+  if(t.confirmed>0)body+="\nPlus "+t.confirmed+" item(s) priced by selection — please confirm the final price.\n";
+  body+="\nPickup: "+fmtDate(d,"en")+" at "+fmtTime(+timeSelect.value,"en")+
+        "\nName: "+name+"\nPhone: "+phone+"\nEmail: "+email;
+  if(notes)body+="\nNotes: "+notes;
+  body+="\n\nOnline payment is not available yet, so I am ordering by email. Please confirm availability, the final total and my pickup time. Thank you!";
+  window.location.href="mailto:office@benoitbagel.ca?subject="+encodeURIComponent("Pickup order — Benoit Bagel ("+name+")")+"&body="+encodeURIComponent(body);
+};
+function renderCheckout(){
+  renderItems();
+  renderTimes();
+  field("ord-notes").placeholder=STR[lang].notesPh;
+  field("ord-email").placeholder=STR[lang].emailPh;
+  dateInput.setAttribute("lang",lang==="fr"?"fr-CA":"en-CA");
+  hideError(1);hideError(2);
+  if(coStep===3)renderReview();
+}
 /* language — shareable via ?lang=fr (or #fr); the toggle updates the URL */
 var META_DESC={
  en:"Benoit Bagel — Boulangerie Benoit. MK Kosher Montréal bagels, babka, breads, pastries and dairy light meals at 5816 Westminster Ave, Côte Saint-Luc. Call 514-692-5209.",
@@ -707,7 +1055,7 @@ function setLang(l,urlMode){
   document.getElementById("show-tabs").setAttribute("aria-label",l==="fr"?"Variétés":"Varieties");
   var md=document.getElementById("meta-desc");if(md)md.setAttribute("content",META_DESC[l]);
   var can=document.getElementById("canonical");if(can)can.setAttribute("href",l==="fr"?"https://benoitbagel.ca/?lang=fr":"https://benoitbagel.ca/");
-  renderTicker();renderTabs();paintShow();renderItems();
+  renderTicker();renderTabs();paintShow();renderCheckout();
   if(urlMode)updateUrl(l,urlMode==="replace");
 }
 document.getElementById("lang-en").onclick=function(){if(lang!=="en")setLang("en","push")};
