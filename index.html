@@ -17,7 +17,7 @@
 <title>Benoit Bagel · Boulangerie Benoit — Côte Saint-Luc</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Lilita+One&display=swap" rel="stylesheet">
 <style>
 :root{
   /* one palette site-wide: cream, dark green, burnt-orange accent.
@@ -34,7 +34,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--cream-2);color:var(--green);font-family:"Archivo",system-ui,sans-serif;line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
-h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;font-weight:900;letter-spacing:-.015em;line-height:.95;margin:0;text-transform:uppercase}
+h1,h2,h3{font-family:"Lilita One","Archivo",system-ui,sans-serif;font-weight:400;letter-spacing:.005em;line-height:1.02;margin:0;text-transform:uppercase}
 a{color:inherit}
 button,input{font-family:inherit}
 img{display:block;max-width:100%}
@@ -53,7 +53,7 @@ header.scrolled{background:var(--cream);box-shadow:0 1px 0 var(--line)}
 .nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:14px clamp(18px,4vw,52px)}
 .logo{display:flex;align-items:center;gap:12px;text-decoration:none;justify-self:start}
 .logo img{width:56px;height:56px;flex:none}
-.logo b{font-weight:900;font-size:1.28rem;line-height:.92;letter-spacing:-.015em;text-transform:uppercase;display:block;color:var(--green)}
+.logo b{font-family:"Lilita One","Archivo",system-ui,sans-serif;font-weight:400;font-size:1.42rem;line-height:1;letter-spacing:.01em;text-transform:uppercase;display:block;color:var(--green)}
 nav.links{display:flex;gap:8px;justify-self:center}
 nav.links a{text-decoration:none;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:.84rem;padding:10px 14px;position:relative;color:var(--green)}
 nav.links a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:var(--pop);transform:scaleX(0);transform-origin:left;transition:transform .2s}
@@ -64,19 +64,21 @@ nav.links a:hover::after{transform:scaleX(1)}
 .lang button[aria-pressed="true"]{background:var(--green);color:var(--cream-2)}
 .order-now{min-height:44px;padding:10px 26px}
 
-/* hero — full-bleed photo (1672×941, bagels right, empty cream left), text overlaid
-   on the empty left, nav over the top. Height is capped at the photo's own aspect
-   (56.25vw) so cover never has to crop away the empty left side on squarer screens;
-   on wider screens it fills the viewport height and crops top/bottom only.
-   object-fit:cover preserves the aspect ratio — crop only, never stretched, no fade. */
-.hero{position:relative;display:flex;align-items:center;min-height:min(100svh,56.25vw);background:var(--cream);overflow:hidden}
+/* hero — the supplied photo (1672×941, bagels right, empty cream left) shown
+   whole: object-fit:contain, anchored right, so the full stack and the marble
+   counter are always visible — never cropped, stretched or faded. On screens
+   wider than the photo, the strip left uncovered is filled with the photo's
+   own background tone (#ECE2D9, sampled from its left edge) so it blends
+   seamlessly; text sits over that empty left, nav over the top. Height is
+   capped at the photo's own aspect (56.25vw) on squarer screens. */
+.hero{position:relative;display:flex;align-items:center;min-height:min(100svh,56.25vw);background:#ECE2D9;overflow:hidden}
 .hero-media{position:absolute;inset:0}
-.hero-media img{width:100%;height:100%;object-fit:cover;object-position:right center}
+.hero-media img{width:100%;height:100%;object-fit:contain;object-position:right center}
 .hero-copy{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:min(48%,660px);padding:clamp(104px,14vh,132px) clamp(16px,2vw,32px) clamp(32px,6vh,56px) clamp(20px,4.5vw,64px)}
 .hero .eyebrow{display:flex;align-items:center;gap:18px;color:var(--green);margin-bottom:20px}
 .hero .eyebrow::before{display:none}
 .hero .eyebrow::after{content:"";width:clamp(40px,5vw,84px);height:2px;background:var(--pop)}
-.hero h1{font-size:clamp(3.4rem,min(7vw,13vh),7rem);line-height:.92;color:var(--green)}
+.hero h1{font-size:clamp(3.4rem,min(7.6vw,14vh),7.6rem);line-height:1;color:var(--green)}
 .hero-sub{font-size:clamp(1.1rem,1.8vw,1.5rem);font-weight:600;color:var(--green);margin:22px 0 30px}
 .hero-hours{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;color:var(--muted);line-height:1.8;margin:24px 0 0}
 .hero-hours b{color:var(--green);text-transform:none}
@@ -106,7 +108,7 @@ nav.links a:hover::after{transform:scaleX(1)}
 .showcase{background:var(--cream);color:var(--green);text-align:center;padding:clamp(44px,7vh,72px) 20px clamp(48px,7vh,72px);overflow:hidden}
 .showcase .eyebrow{color:var(--green-soft);margin-bottom:8px}
 .showcase .eyebrow::before{display:none}
-.show-name{position:relative;z-index:1;font-size:clamp(3.4rem,min(12.5vw,16.5vh),8.6rem);line-height:.95;letter-spacing:-.02em;min-height:.95em;transition:opacity .3s,transform .3s}
+.show-name{position:relative;z-index:1;font-size:clamp(3.4rem,min(13.5vw,17vh),9rem);line-height:1;letter-spacing:.005em;min-height:.95em;transition:opacity .3s,transform .3s}
 .show-name.swap{opacity:0;transform:translateY(14px)}
 .show-stage{position:relative;max-width:840px;margin:clamp(-58px,-6vh,-26px) auto 0}
 .show-bagel{position:relative;width:fit-content;margin:0 auto}
@@ -190,13 +192,13 @@ footer h2{font-size:var(--h2)}
 .hours p{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid var(--cream-line);padding:7px 0}
 .hours strong{color:var(--cream);white-space:nowrap}
 .foot-logo{width:136px;height:136px;margin:0 auto}
-.wordmark{font-weight:900;font-size:clamp(3.6rem,13.5vw,11rem);line-height:.86;text-align:center;color:var(--cream-2);letter-spacing:-.015em;margin:18px 0 0;white-space:nowrap}
+.wordmark{font-family:"Lilita One","Archivo",system-ui,sans-serif;font-weight:400;font-size:clamp(4.2rem,20vw,16rem);line-height:.95;text-align:center;color:var(--cream-2);letter-spacing:.01em;margin:18px 0 0;white-space:nowrap}
 .foot-line{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--cream-line);padding:22px 0 30px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--cream-dim)}
 
 @media (max-width:1150px){
   .nav{gap:14px}
   .logo img{width:50px;height:50px}
-  .logo b{font-size:1.15rem}
+  .logo b{font-size:1.28rem}
   nav.links a{padding:10px 9px;font-size:.8rem}
   .order-now{padding:10px 20px}
 }
@@ -215,20 +217,22 @@ footer h2{font-size:var(--h2)}
   nav.links a:nth-child(3){display:none}
   .order-now{min-height:44px;padding:10px 20px;font-size:.82rem;letter-spacing:.1em;white-space:nowrap}
   .lang button{min-height:44px;min-width:44px}
-  /* portrait: full-screen photo, bagels right of frame, copy in a solid cream
-     panel over the lower photo. Cover crops only — never stretched, no fade,
-     no tint. min-height (not fixed) so short screens grow instead of clipping. */
+  /* portrait: full-screen hero, photo zoomed out to a smaller scale on the
+     matching cream backdrop — anchored right under the nav, sized so the
+     whole stack and the marble counter show above the copy panel. Only the
+     photo's empty left wall is cropped; never stretched, no fade, no tint.
+     min-height (not fixed) so short screens grow instead of clipping. */
   .hero{display:flex;align-items:flex-end;min-height:100svh;padding-top:124px}
   .hero-media{position:absolute;inset:0}
-  .hero-media img{object-position:76% center}
+  .hero-media img{position:absolute;right:0;top:100px;width:auto;height:min(36svh,92vw);aspect-ratio:1672/941;object-fit:cover}
   .hero-copy{flex:1;width:auto;margin:0 16px 16px;padding:26px 24px 24px;background:var(--cream-2);border:1px solid var(--line);border-radius:28px;box-shadow:0 24px 48px rgba(20,48,31,.22)}
-  .hero h1{font-size:clamp(3.2rem,14vw,4.4rem)}
+  .hero h1{font-size:clamp(3.4rem,16vw,4.8rem)}
   .hero-sub{margin:16px 0 20px}
   .hero-copy .btn{width:100%}
   .hero-hours{margin-top:18px}
   .hero-hours b{white-space:nowrap}
-  /* seal moves to the photo's upper-right, clear of the copy panel below */
-  .hero-logo{width:92px;right:16px;bottom:auto;top:140px}
+  /* seal stamps the photo's empty left wall, clear of the stack and panel */
+  .hero-logo{width:92px;left:16px;right:auto;bottom:auto;top:148px}
   .moment,.moment.flip,.orders-grid{grid-template-columns:minmax(0,1fr)}
   .moment.flip>img{order:0}
   .moment>img{height:min(44vh,380px);min-height:250px}
@@ -241,8 +245,8 @@ footer h2{font-size:var(--h2)}
   .nav{gap:8px 10px;padding:10px 12px 4px}
   .logo{gap:7px;white-space:nowrap}
   .logo img{width:40px;height:40px}
-  .logo b{font-size:.95rem}
-  .hero-logo{width:84px;top:132px;right:14px}
+  .logo b{font-size:1.05rem}
+  .hero-logo{width:84px;top:140px;left:14px;right:auto}
   .foot-logo{width:116px;height:116px}
   .nav-actions{gap:8px;flex:none}
   .lang button{padding:8px 6px;min-width:40px}
@@ -277,13 +281,13 @@ footer h2{font-size:var(--h2)}
   .foot-line{flex-direction:column;gap:8px;font-size:.74rem}
   .slogan img{width:104px;height:104px}
   .slogan h2{font-size:clamp(2.7rem,13vw,4rem)}
-  .show-name{font-size:clamp(2.9rem,12.5vw,4.2rem)}
+  .show-name{font-size:clamp(3rem,13.5vw,4.4rem)}
   .menu>h2,.about h2,.orders h2,footer h2{overflow-wrap:break-word}
 }
 @media (max-width:380px){
   .logo{gap:6px}
   .logo img{width:36px;height:36px}
-  .logo b{font-size:.88rem}
+  .logo b{font-size:.95rem}
   .nav-actions{gap:6px}
   .order-now{padding:10px;font-size:.7rem;letter-spacing:.04em}
   .lang button{padding:8px 4px;font-size:.74rem;min-width:36px}
