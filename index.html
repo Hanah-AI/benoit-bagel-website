@@ -173,35 +173,70 @@ footer h2{font-size:clamp(2.6rem,min(5.5vw,10vh),4.5rem)}
 .foot-line{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid #f4ecdf33;padding:22px 0 30px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:#cfd6c2}
 
 @media (max-width:960px){
-  html{scroll-padding-top:148px}
-  .nav{grid-template-columns:1fr auto;row-gap:6px}
-  nav.links{order:3;grid-column:1/-1;justify-content:center;flex-wrap:wrap;gap:0 10px;width:100%}
-  nav.links a{padding:10px 6px;font-size:.8rem;letter-spacing:.06em}
-  .order-now{display:none}
+  html{scroll-padding-top:132px}
+  .nav{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .logo{min-height:44px}
+  .nav-actions{gap:10px}
+  nav.links{order:3;grid-column:1/-1;justify-content:center;flex-wrap:nowrap;gap:2px;width:100%}
+  nav.links a{display:inline-flex;align-items:center;min-height:44px;padding:10px 8px;font-size:.8rem;letter-spacing:.06em;white-space:nowrap}
+  /* the Order pill stays in the top row, so the duplicate link drops out */
+  nav.links a:nth-child(3){display:none}
+  .order-now{min-height:44px;padding:10px 20px;font-size:.82rem;letter-spacing:.1em;white-space:nowrap}
+  .lang button{min-height:44px;min-width:44px}
   /* portrait: copy on the photo's cream, then the full photo below at its own
      16:9 aspect — overlaying would put the text on the bagels */
   .hero{display:block;min-height:0}
-  .hero-copy{width:auto;padding:152px 20px 30px}
+  .hero-copy{width:auto;padding:140px 20px 30px}
   .hero h1{font-size:clamp(3.4rem,15vw,5.2rem)}
   .hero-media{position:relative;inset:auto;aspect-ratio:1672/941}
-  .hero-media img{position:absolute;inset:0}
+  .hero-media img{position:absolute;inset:0;object-position:center}
   .moment,.moment.flip,.orders-grid{grid-template-columns:minmax(0,1fr)}
   .moment.flip>img{order:0}
   .moment>img{height:min(44vh,380px);min-height:250px}
   .visit-grid{grid-template-columns:1fr 1fr}
+  .stepper button{width:44px;height:44px;flex:none}
+  input{font-size:16px;min-height:52px}
 }
 @media (max-width:560px){
-  .nav{gap:12px;padding:12px 16px 6px}
-  .logo b{font-size:1.12rem}
-  .lang button{padding:8px 11px;min-height:40px}
-  nav.links a{font-size:.72rem;padding:8px 2px;white-space:nowrap}
+  html{scroll-padding-top:124px}
+  .nav{gap:8px 10px;padding:10px 16px 4px}
+  .logo b{font-size:1.08rem}
+  .lang button{padding:8px 10px}
+  .order-now{padding:10px 16px;font-size:.78rem;letter-spacing:.08em}
+  nav.links a{font-size:.75rem;padding:10px 6px;letter-spacing:.05em}
+  .hero-copy{padding:126px 20px 28px}
+  .hero .eyebrow{letter-spacing:.14em;font-size:.68rem;gap:12px;margin-bottom:16px}
+  .hero .eyebrow::after{width:32px;flex:none}
+  .hero-sub{margin:18px 0 26px}
+  .hero-hours{font-size:.76rem}
   .fields{grid-template-columns:1fr}
-  .visit-grid{grid-template-columns:1fr}
-  .show-img{width:min(400px,84vw);height:auto;border-radius:24px}
+  .visit-grid{grid-template-columns:1fr;gap:28px}
+  .visit-grid a{display:inline-flex;align-items:center;min-height:44px}
+  .hours p{align-items:baseline}
+  .show-img{width:min(400px,76vw);height:auto;border-radius:24px;padding:30px}
   .show-arrow{width:48px;height:48px}
-  .btn{padding:15px 28px}
+  .show-tabs button{min-height:44px;padding:10px 18px}
+  .btn{padding:15px 26px;text-align:center}
+  .cta{flex-direction:column;align-items:stretch}
+  .cta .btn,.menu-call .btn{width:100%}
+  .prices p{gap:16px}
+  .prices b{text-align:right}
+  .item{gap:10px}
+  .item .name{min-width:0;overflow-wrap:break-word}
+  .facts span{padding:10px 16px;font-size:.8rem}
+  .foot-line{flex-direction:column;gap:8px;font-size:.74rem}
   .slogan img{width:92px;height:92px}
-  .hero .eyebrow{letter-spacing:.16em;font-size:.68rem}
+  .slogan h2{font-size:clamp(2.7rem,13vw,4rem)}
+  .show-name{font-size:clamp(2.5rem,12vw,3.6rem)}
+  .menu>h2,.about h2,.orders h2,footer h2{overflow-wrap:break-word}
+}
+@media (max-width:380px){
+  .logo b{font-size:.98rem}
+  .order-now{padding:10px 12px;font-size:.74rem;letter-spacing:.06em}
+  .lang button{padding:8px 8px;font-size:.76rem}
+  nav.links a{font-size:.71rem;padding:10px 5px}
+  .hero h1{font-size:clamp(3rem,15vw,3.6rem)}
+  .builder{padding:20px 16px}
 }
 @media print{.ticker-track{animation:none}header{position:static}}
 @media (prefers-reduced-motion:reduce){
